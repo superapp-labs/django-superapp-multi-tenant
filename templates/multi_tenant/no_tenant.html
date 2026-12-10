@@ -1,0 +1,38 @@
+{% extends "unfold/layouts/unauthenticated.html" %}
+{% load i18n unfold %}
+{% comment %}
+Shown by TenantMiddleware to a signed-in user who is not a superuser and has no tenant (no_tenant.py), in the
+admin's look: what happened, whom to ask, and a way to sign out.
+{% endcomment %}
+
+{% block title %}{% translate "No access yet" %}{% if site_title %} | {{ site_title }}{% endif %}{% endblock %}
+
+{% block content %}
+    <div class="border-b border-base-200 mb-8 pb-6 dark:border-base-800" id="no-tenant-page">
+        <h1 class="font-semibold">
+            <span class="block text-font-important-light dark:text-font-important-dark">{% translate "No access yet" %}</span>
+            <span class="block font-semibold text-primary-600 tracking-tight text-xl dark:text-primary-500">{% blocktranslate %}Your account is not assigned to any {{ tenant_label }}.{% endblocktranslate %}</span>
+        </h1>
+    </div>
+
+    <p class="mb-4 text-font-default-light dark:text-font-default-dark">
+        {% blocktranslate with account=request.user %}You are signed in as {{ account }}, but your account has access to no {{ tenant_label }} yet, and every page here needs one.{% endblocktranslate %}
+    </p>
+
+    <p class="mb-6 text-font-default-light dark:text-font-default-dark">
+        {% if contact %}
+            {% blocktranslate %}Ask {{ contact }} to give your account access to at least one {{ tenant_label }}, then reload this page.{% endblocktranslate %}
+        {% else %}
+            {% blocktranslate %}Ask an administrator of this site to give your account access to at least one {{ tenant_label }}, then reload this page.{% endblocktranslate %}
+        {% endif %}
+    </p>
+
+    {% if logout_url %}
+        <form method="post" action="{{ logout_url }}">
+            {% csrf_token %}
+            {% component "unfold/components/button.html" with submit=1 variant="primary" class="w-full" %}
+                <span class="material-symbols-outlined text-sm">logout</span> {% translate "Sign out" %}
+            {% endcomponent %}
+        </form>
+    {% endif %}
+{% endblock %}

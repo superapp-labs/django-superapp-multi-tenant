@@ -1,6 +1,6 @@
+from django.db.models import ForeignKey
 from django.db.models.signals import pre_save
 from django.dispatch import receiver
-from django.db.models import ForeignKey
 from django_multitenant.utils import get_current_tenant, get_tenant_column
 
 from superapp.apps.multi_tenant.contexts import get_tenant_model
@@ -38,7 +38,7 @@ def set_tenant_on_save(sender, instance, **kwargs):
     if isinstance(instance, AppAwareTenantModel):
         tenant_field = get_tenant_column(instance)
         if getattr(instance, tenant_field, None) != tenant.pk:
-            setattr(instance, 'pk', None)
+            instance.pk = None
             setattr(instance, tenant_field, tenant.pk)
             return
 
@@ -48,6 +48,5 @@ def set_tenant_on_save(sender, instance, **kwargs):
             field_name = field.name
             # Only set if not already set
             if getattr(instance, field_name, None) != tenant:
-                setattr(instance, 'pk', None)
+                instance.pk = None
                 setattr(instance, field_name, tenant)
-

@@ -1,4 +1,14 @@
 _answers_relpath: ".copier-answers.yml"
+# Setting _exclude replaces copier's own defaults, so they are listed here again.
 _exclude:
   - .github
   - ".git"
+  # docs/ holds the README's screenshots: documentation of the component, not part of a project.
+  - docs
+  - copier.yml
+  - copier.yaml
+  - "~*"
+  - "*.py[co]"
+  - __pycache__
+  - .DS_Store
+  - .idea

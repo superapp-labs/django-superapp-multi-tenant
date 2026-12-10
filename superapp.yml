@@ -1,0 +1,5 @@
+# Who owns this app's migrations (read by django_superapp update, add-app, contribute).
+# shipped: the app has only abstract base models, so there is nothing to migrate here.
+# The tenant model lives in a project app (its migrations are the project's own); shared
+# apps whose models get a tenant foreign key from it say `migrations: project`.
+migrations: shipped
